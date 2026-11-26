@@ -1,0 +1,49 @@
+# Автоматизация тестирования веб-приложения YouGile
+
+Дипломный проект по автоматизации UI- и API-тестирования системы управления проектами **YouGile** (`https://yougile.com`).
+
+## Стек технологий
+* **Python 3.14**
+* **Pytest** — фреймворк для запуска автотестов и фикстур
+* **Requests** — тестирование REST API v2
+* **Selenium WebDriver** — UI-тестирование по паттерну Page Object Model (явные ожидания `WebDriverWait`)
+* **Allure Framework** — формирование отчетов о прогоне тестов
+
+## Структура проекта
+* `config/settings.py` — конфигурация URL, таймаутов и чтение переменных окружения
+* `api/yougile_api.py` — API-клиент для взаимодействия с эндпоинтами YouGile
+* `pages/` — классы страниц по паттерну Page Object (`base_page.py`, `login_page.py`, `board_page.py`)
+* `tests/conftest.py` — фикстуры `pytest` (инициализация API-клиента, очистка тестовых данных, запуск браузера)
+* `tests/test_api.py` — 5 API-автотестов (позитивные и негативные проверки)
+* `tests/test_ui.py` — 5 UI-автотестов (авторизация, загрузка рабочего пространства, сессии)
+
+## Установка и запуск
+
+1. Клонировать репозиторий и перейти в папку проекта:
+   ```bash
+   git clone <ссылка-на-ваш-репозиторий>
+   cd yougile-qa-diploma
+   ```
+
+2. Установить зависимости:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Создать файл `.env` на основе `.env.example` и указать свои учетные данные:
+   ```env
+   YOUGILE_BASE_URL=https://yougile.com
+   YOUGILE_API_URL=https://yougile.com/api-v2
+   YOUGILE_EMAIL=ваш_email
+   YOUGILE_PASSWORD=ваш_пароль
+   ```
+
+4. Запустить все автотесты с сохранением результатов для Allure:
+   ```bash
+   pytest --alluredir=allure-results
+   ```
+
+5. Сформировать и открыть отчет Allure:
+   ```bash
+   allure serve allure-results
+   ```
