@@ -5,7 +5,12 @@ from pages.base_page import BasePage, Locator
 
 
 class LoginPage(BasePage):
+    MAIN_URL: str = Settings.BASE_URL
     URL: str = f"{Settings.BASE_URL}/team/"
+    MAIN_LOGIN_BTN: Locator = (
+        By.XPATH,
+        "//a[contains(., 'Войти')] | //button[contains(., 'Войти')]",
+    )
     EMAIL_INPUT: Locator = (
         By.CSS_SELECTOR,
         "input[type='email'], input[name='email']",
@@ -18,6 +23,10 @@ class LoginPage(BasePage):
         By.CSS_SELECTOR,
         "aside, nav, [class*='sidebar' i], [class*='menu' i]",
     )
+
+    def open_main_and_click_login(self) -> None:
+        self.open(self.MAIN_URL)
+        self.click(self.MAIN_LOGIN_BTN)
 
     def open_login_page(self) -> None:
         self.open(self.URL)

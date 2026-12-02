@@ -20,7 +20,9 @@ class BasePage:
         return self.wait.until(EC.visibility_of_element_located(locator))
 
     def click(self, locator: Locator) -> None:
-        element: WebElement = self.wait.until(EC.element_to_be_clickable(locator))
+        element: WebElement = self.wait.until(
+            EC.element_to_be_clickable(locator)
+        )
         element.click()
 
     def type_text(self, locator: Locator, text: str) -> None:

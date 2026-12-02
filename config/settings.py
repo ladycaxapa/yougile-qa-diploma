@@ -7,7 +7,11 @@ def _load_env(filepath: str = ".env") -> None:
     with open(filepath, encoding="utf-8") as file:
         for line in file:
             clean_line = line.strip()
-            if clean_line and not clean_line.startswith("#") and "=" in clean_line:
+            if (
+                clean_line
+                and not clean_line.startswith("#")
+                and "=" in clean_line
+            ):
                 key, value = clean_line.split("=", 1)
                 os.environ.setdefault(key.strip(), value.strip())
 
@@ -20,4 +24,4 @@ class Settings:
     API_URL: str = os.getenv("YOUGILE_API_URL", "https://yougile.com/api-v2")
     EMAIL: str = os.getenv("YOUGILE_EMAIL", "")
     PASSWORD: str = os.getenv("YOUGILE_PASSWORD", "")
-    TIMEOUT: int = 20
+    TIMEOUT: int = 30

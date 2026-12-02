@@ -1,6 +1,5 @@
-from typing import Callable, Dict, Any
+from typing import Any, Callable, Dict
 import allure
-import pytest
 from requests import Response
 from api.yougile_api import YouGileAPI
 from config.settings import Settings
@@ -9,10 +8,13 @@ from config.settings import Settings
 @allure.feature("API YouGile")
 class TestYouGileAPI:
 
-    @allure.title("API-01: Получение ID компании по логину и паролю")
+    @allure.title("Получение ID компании по логину и паролю")
     def test_get_company_id(self) -> None:
         client = YouGileAPI()
-        response: Response = client.get_companies(Settings.EMAIL, Settings.PASSWORD)
+        response: Response = client.get_companies(
+            Settings.EMAIL,
+            Settings.PASSWORD,
+        )
 
         assert response.status_code == 200
         body: Dict[str, Any] = response.json()
@@ -20,7 +22,7 @@ class TestYouGileAPI:
         assert len(body["content"]) > 0
         assert "id" in body["content"][0]
 
-    @allure.title("API-02: Создание нового проекта")
+    @allure.title("Создание нового проекта")
     def test_create_project(
         self,
         api_client: YouGileAPI,
@@ -34,7 +36,7 @@ class TestYouGileAPI:
         assert project_id != ""
         project_cleanup(project_id)
 
-    @allure.title("API-03: Получение информации о проекте по ID")
+    @allure.title("Получение информации о проекте по ID")
     def test_get_project_by_id(
         self,
         api_client: YouGileAPI,
@@ -52,14 +54,17 @@ class TestYouGileAPI:
         assert body["id"] == project_id
         assert title in body["title"]
 
-    @allure.title("API-04: Ошибка создания проекта без токена авторизации")
+    @allure.title("Ошибка создания проекта без токена авторизации")
     def test_create_project_without_token(self) -> None:
         client = YouGileAPI()
-        response: Response = client.create_project("Проект без токена", use_auth=False)
+        response: Response = client.create_project(
+            "Проект без токена",
+            use_auth=False,
+        )
 
         assert response.status_code == 401
 
-    @allure.title("API-05: Ошибка создания проекта с пустым названием")
+    @allure.title("Ошибка создания проекта с пустым названием")
     def test_create_project_empty_title(self, api_client: YouGileAPI) -> None:
         response: Response = api_client.create_project("")
 

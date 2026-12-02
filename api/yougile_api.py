@@ -25,7 +25,12 @@ class YouGileAPI:
             timeout=Settings.TIMEOUT,
         )
 
-    def create_token(self, email: str, password: str, company_id: str) -> Response:
+    def create_token(
+        self,
+        email: str,
+        password: str,
+        company_id: str,
+    ) -> Response:
         url: str = f"{self.base_url}/auth/keys"
         payload: Dict[str, str] = {
             "login": email,
@@ -39,7 +44,11 @@ class YouGileAPI:
             timeout=Settings.TIMEOUT,
         )
 
-    def authorize(self, email: str = Settings.EMAIL, password: str = Settings.PASSWORD) -> str:
+    def authorize(
+        self,
+        email: str = Settings.EMAIL,
+        password: str = Settings.PASSWORD,
+    ) -> str:
         comp_resp: Response = self.get_companies(email, password)
         company_id: str = comp_resp.json()["content"][0]["id"]
         token_resp: Response = self.create_token(email, password, company_id)
