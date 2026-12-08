@@ -2,14 +2,17 @@
 
 Дипломный проект по автоматизации UI- и API-тестирования системы управления проектами **YouGile** (`https://yougile.com`).
 
+* **Итоговый отчет о тестировании (Yonote):** https://yonote.ru
+
 ## Стек технологий
 * **Python 3.14**
-* **Pytest** — фреймворк для запуска автотестов и фикстур
+* **Pytest** — фреймворк для запуска автотестов, маркеров и фикстур
 * **Requests** — тестирование REST API v2
 * **Selenium WebDriver** — UI-тестирование по паттерну Page Object Model (явные ожидания `WebDriverWait`)
 * **Allure Framework** — формирование отчетов о прогоне тестов
 
 ## Структура проекта
+* `pytest.ini` — конфигурация `pytest` и регистрация маркеров (`ui`, `api`)
 * `config/settings.py` — конфигурация URL, таймаутов и чтение переменных окружения
 * `api/yougile_api.py` — API-клиент для взаимодействия с эндпоинтами YouGile
 * `pages/` — классы страниц по паттерну Page Object (`base_page.py`, `login_page.py`, `board_page.py`)
@@ -33,17 +36,36 @@
 3. Создать файл `.env` на основе `.env.example` и указать свои учетные данные:
    ```env
    YOUGILE_BASE_URL=https://yougile.com
-   YOUGILE_API_URL=https://yougile.com/api-v2
+   YOUGILE_API_URL=https://yougile.com
    YOUGILE_EMAIL=ваш_email
    YOUGILE_PASSWORD=ваш_пароль
    ```
 
-4. Запустить все автотесты с сохранением результатов для Allure:
+## Режимы запуска тестов
+
+* **Запуск всех автотестов (UI + API):**
+  ```bash
+  pytest
+  ```
+
+* **Запуск только UI-автотестов:**
+  ```bash
+  pytest -m "ui"
+  ```
+
+* **Запуск только API-автотестов:**
+  ```bash
+  pytest -m "api"
+  ```
+
+## Отчет Allure
+
+1. Запустить все автотесты с сохранением результатов для Allure:
    ```bash
    pytest --alluredir=allure-results
    ```
 
-5. Сформировать и открыть отчет Allure:
+2. Сформировать и открыть отчет Allure:
    ```bash
    allure serve allure-results
    ```
