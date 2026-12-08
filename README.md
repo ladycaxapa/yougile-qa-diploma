@@ -2,7 +2,7 @@
 
 Дипломный проект по автоматизации UI- и API-тестирования системы управления проектами **YouGile** (`https://yougile.com`).
 
-* **Итоговый отчет о тестировании (Yonote):** https://yonote.ru
+* **Итоговый отчет о тестировании (Yonote):** https://alena-alferova-skypro.yonote.ru/share/683e2395-13cb-4f56-a251-9a436ad5c789
 
 ## Стек технологий
 * **Python 3.14**
@@ -24,7 +24,7 @@
 
 1. Клонировать репозиторий и перейти в папку проекта:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/ladycaxapa/yougile-qa-diploma
    cd yougile-qa-diploma
    ```
 
@@ -36,7 +36,7 @@
 3. Создать файл `.env` на основе `.env.example` и указать свои учетные данные:
    ```env
    YOUGILE_BASE_URL=https://yougile.com
-   YOUGILE_API_URL=https://yougile.com
+   YOUGILE_API_URL=https://yougile.com/api-v2
    YOUGILE_EMAIL=ваш_email
    YOUGILE_PASSWORD=ваш_пароль
    ```
